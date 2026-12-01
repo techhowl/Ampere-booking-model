@@ -14,6 +14,25 @@
 		max_size 1MB
 	}
 
+	# The main site's "Book a test ride" buttons link to
+	# enquiry.ampere-electric.com/testride: Goal App's address until every dealer
+	# moved to Zoho (2026-12-01), and this site's since (SITE_HOST lists both
+	# hosts). / is only a placeholder. Both land on the journey with the query
+	# string kept, so utm_* and ?model= survive. 302, so no browser holds on to
+	# it if the address changes again.
+	@entry path / /testride /testride/
+	redir @entry /buy{?query} 302
+
+	# Any other address Goal App answered on the enquiry host (an old campaign
+	# link) lands on the journey too, not on a 404. The app's own pages, API,
+	# assets and files are left alone.
+	@enquiryOld {
+		host enquiry.ampere-electric.com
+		not path /buy /buy/* /pay/* /api/* /_next/*
+		not path_regexp \.[A-Za-z0-9]+$
+	}
+	redir @enquiryOld /buy{?query} 302
+
 	# The droplet sits behind nothing else, so Caddy is the first hop and its
 	# view of the client IP is the real one. The app reads these for rate
 	# limiting and for the consent record.

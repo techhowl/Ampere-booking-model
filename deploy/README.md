@@ -161,9 +161,20 @@ Do **not** make a test booking with a real-looking name: the CRM is live, and
 it reaches a real dealer. Tell Greaves before any test, and use a name they can
 recognise and delete.
 
-**Big-bang release (1 December):** remove `PILOT_DEALER_CRM_IDS` (every dealer
-offered, and the pincode popup goes) and, if Goal App is retired,
-`GOAL_APP_URL`; then restart the app.
+**Big-bang release (1 December 2026, 6 PM):** Goal App is retired and every
+dealer is on Zoho.
+
+1. In `deploy/.env.production`, empty `PILOT_DEALER_CRM_IDS` (every dealer is
+   offered, and the pincode popup goes) and `GOAL_APP_URL` (nobody is sent to
+   Goal App, whose address is about to become this site).
+2. Cloudflare: `enquiry.ampere-electric.com` becomes an A record to the
+   droplet's IP, **DNS only** (grey cloud), like `buy`.
+3. Once it resolves to the droplet, set
+   `SITE_HOST="buy.ampere-electric.com, enquiry.ampere-electric.com"` and
+   recreate the app and Caddy. Caddy gets the enquiry certificate on its own.
+   `/` and `/testride` redirect to `/buy` with the query string, so the main
+   site's existing links keep working unchanged.
+4. The startup line reads `... dealers=all goalApp=off`.
 Turn the OTP back on (`OTP_REQUIRED` unset) only once an SMS provider is wired
 in and DLT has cleared, or nobody can get past step one.
 

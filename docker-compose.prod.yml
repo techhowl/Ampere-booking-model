@@ -108,7 +108,8 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     environment:
-      # The hostname Caddy issues a certificate for.
+      # The hostname(s) Caddy serves and gets certificates for, comma separated:
+      # "buy.ampere-electric.com, enquiry.ampere-electric.com".
       SITE_HOST: ${SITE_HOST}
     depends_on:
       - app
