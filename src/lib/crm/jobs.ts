@@ -495,7 +495,7 @@ async function sendLead(
     }
     return { ok: true, outcome: verdict === 'accepted' ? 'created' : 'duplicate', crmLeadId };
   }
-  if (verdict === 'missing_fields') return { ok: false, step: dead(errorOf(result)) };
+  if (verdict === 'missing_fields' || verdict === 'refused') return { ok: false, step: dead(errorOf(result)) };
   return { ok: false, step: failed(result, ambiguous) };
 }
 
@@ -596,6 +596,7 @@ async function processTestRide(context: Context): Promise<Step> {
       return linkRide(prisma, ride, lead.phoneHash, accepted.leadId, accepted.testRideId, rideOutcome(accepted.message));
     }
     case 'missing_fields':
+    case 'refused':
       return dead(errorOf(result));
     default: {
       // A rejection is the CRM saying no to THIS send, so it settles nothing
@@ -697,7 +698,7 @@ async function snapshotOf(
 /* The CRM's answers                                                   */
 /* ------------------------------------------------------------------ */
 
-type Verdict = 'accepted' | 'duplicate' | 'missing_fields' | 'stale_lead_id' | 'retry';
+type Verdict = 'accepted' | 'duplicate' | 'missing_fields' | 'stale_lead_id' | 'refused' | 'retry';
 
 /**
  * The CRM answers in prose, so its sentences are the contract. Anything not
@@ -713,6 +714,11 @@ export function verdictOf(result: CrmResult): Verdict {
   // it is worded; live Create Lead's wording need not match the sandbox's.
   if (result.leadId && /duplicate|already exists/.test(message)) return 'duplicate';
   if (message.includes('mandatory fields')) return 'missing_fields';
+  // Zoho's dealer rule: no active dealer within 15 km of the customer's
+  // pincode (live since 2026-12-01). The answer is the same however often it
+  // is asked, and every resend was another refusal in Greaves' log: two leads
+  // were sent 17 times on the first night. Sent once, then closed.
+  if (result.category.toLowerCase() === 'rule_failure' && /no active dealer|radius/.test(message)) return 'refused';
   if (message.includes('lead id is not available')) return 'stale_lead_id';
   return 'retry';
 }

@@ -24,6 +24,23 @@ describe('verdictOf', () => {
     ).toBe('retry');
   });
 
+  it('does not resend a lead Zoho refuses under its 15 km dealer rule', () => {
+    expect(
+      verdictOf({
+        kind: 'rejected',
+        category: 'rule_failure',
+        message: 'No active dealer found within a 15 km radius of the 632006.',
+        leadId: null,
+      }),
+    ).toBe('refused');
+  });
+
+  it('still retries a refusal it does not know, which may be temporary', () => {
+    expect(
+      verdictOf({ kind: 'rejected', category: 'rule_failure', message: 'Something else went wrong', leadId: null }),
+    ).toBe('retry');
+  });
+
   it('still retries when there is no answer', () => {
     expect(verdictOf({ kind: 'unreachable', reason: 'zoho_unknown (keys:message)', ambiguous: true })).toBe('retry');
   });
