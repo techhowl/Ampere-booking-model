@@ -115,9 +115,16 @@ export async function register(): Promise<void> {
     throw new Error(`GOAL_APP_URL points at this site (${siteHost}). It must be the Goal App's own address.`);
   }
 
+  // The website-form intake (/api/integrations/website-lead) is open only with
+  // a token long enough to be one. Too short counts as off, as the route does.
+  const { MIN_TOKEN_LENGTH } = await import('./lib/http/bearer');
+  const intakeToken = process.env.WEBSITE_LEAD_TOKEN ?? '';
+  const websiteLeads = intakeToken.length >= MIN_TOKEN_LENGTH ? 'on' : intakeToken ? 'TOKEN-TOO-SHORT' : 'off';
+
   console.info(
     `[startup] APP_ENV=${appEnv} juspay=${juspayLive ? 'REAL' : 'fake'} otpEcho=${otpEcho ? 'ON' : 'off'} buyNow=${buyNow ? 'ON' : 'off'} crm=${crmLabel} ` +
-      `otp=${otpRequired ? 'required' : 'OFF'} dealers=${pilot ? `pilot(${pilot.length})` : 'all'} goalApp=${goalApp ? 'set' : 'off'}`,
+      `otp=${otpRequired ? 'required' : 'OFF'} dealers=${pilot ? `pilot(${pilot.length})` : 'all'} goalApp=${goalApp ? 'set' : 'off'} ` +
+      `websiteLeads=${websiteLeads}`,
   );
 
   if (!otpRequired) {

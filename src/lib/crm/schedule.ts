@@ -54,6 +54,24 @@ export async function queueLeadSync(leadId: string): Promise<void> {
   }
 }
 
+/**
+ * A website-form lead (lib/leads/website-lead.ts: the popup, Contact Us) has
+ * no booking to wait for, so it is sent now, not held. Returns whether it was
+ * queued: false when the lead may not go to the CRM (OTP on and the number
+ * unverified) or queueing failed, which the reconcile pass picks up while the
+ * OTP is off.
+ */
+export async function queueWebsiteLeadSync(leadId: string): Promise<boolean> {
+  try {
+    const jobId = await enqueueLeadSync(prisma, leadId, { holdMs: 0 });
+    sendAfterResponse(jobId);
+    return jobId !== null;
+  } catch (error) {
+    console.error('[crm] could not queue a website-form lead; reconcile will', { error: describe(error) });
+    return false;
+  }
+}
+
 export async function queueTestRideSync(testRideId: string): Promise<void> {
   try {
     sendAfterResponse(await enqueueTestRideSync(prisma, testRideId));
