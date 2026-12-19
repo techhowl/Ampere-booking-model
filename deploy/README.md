@@ -124,6 +124,7 @@ What changes on the live site, all of it configuration in
 | `OTP_REQUIRED` | `false` | No OTP until the SMS sender clears DLT. Leads go to the CRM unverified; Greaves' call centre qualifies them |
 | `PILOT_DEALER_CRM_IDS` | the 11 pilot dealers' CRM ids | Only they are offered |
 | `GOAL_APP_URL` | `https://enquiry.ampere-electric.com/testride` | `/buy` opens with a pincode popup. A pincode no pilot dealer serves (within 15 km) is redirected straight to Goal App, before the customer gives any details, so nothing of theirs is saved here or sent to Zoho |
+| `WEBSITE_LEAD_TOKEN` | `openssl rand -hex 32` | Opens `POST /api/integrations/website-lead` for Zoho Flow, which forwards ampere-electric.com popup and Contact Us leads to be sent to Greaves' CRM (`docs/greaves-crm/README.md`, "Website-form leads"). Unset: closed. The startup line shows `websiteLeads=on` |
 
 A lead that stops before choosing a dealer goes to Zoho after 30 minutes with
 the nearest pilot dealer on it, never with none: sent without a dealer, the CRM

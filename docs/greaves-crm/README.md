@@ -170,6 +170,52 @@ raw response text. The sandbox accepts string ids.
 | Date on a test ride | Sent as `Test_Ride_Date_Time`. Stored in **`Scheduled_Date_Time`** since 5 Nov; the old field is empty on new rides and still holds the date on older ones. |
 | Latency | 0.4–4 s typically, one call took 16 s. Hence background sending. |
 
+## Website-form leads (from Zoho Flow, December 2026)
+
+The ampere-electric.com forms belong to the main site, not this codebase.
+Each posts to its own Zoho flow, which already writes the lead to Ampere's own
+Zoho CRM. A second step in each flow forwards the same submission here, with
+`form` added:
+
+```
+POST https://buy.ampere-electric.com/api/integrations/website-lead
+Authorization: Bearer <WEBSITE_LEAD_TOKEN>
+{"form":"popup","name":"…","phone":"9876543210","pincode":"560001","source":"/reo-vyb?utm_source=","submittedAt":"…","email":"…"}
+```
+
+| `form` | Zoho flow | utm_source | utm_medium | utm_layout |
+|---|---|---|---|---|
+| `popup` (default) | Popup Flow - Prod | `Website` | `pop-up` | `popup_<page>`, e.g. `popup_reo-vyb`, `popup_home` |
+| `contact_us` | Contact us - Prod | `Website` | `website contact us page` | `contact_us` |
+
+These are Ampere's decisions. Each lead is saved (`src` = the form, consent
+notice `popup-v1` / `contact-us-v1`: transactional yes, marketing no) and
+queued for Create Lead **at once**: there is no booking to wait for. From
+there it is an ordinary lead job, with the same retries, duplicate handling
+and dealer rules as the page's own.
+
+- **Contact Us has no pincode field** (December 2026), and the CRM refuses a
+  lead without one, so its leads are refused here (422, `pincode`) until the
+  main site adds the field. The Contact us flow should forward only
+  submissions that have one.
+- `utm_campaign`/`content`/`term` are sent when `source` still has them; the
+  popup cuts the address at 20 characters, so mostly it does not. The ad's
+  own utm_source/medium are kept in `source_raw` (`ad_utm_source`…), with
+  Contact Us's `department`.
+- **Email and the Contact Us message** are accepted and dropped: there are no
+  columns for them, and Create Lead is not known to take them.
+- **Repeats:** the same number from the same form within 10 minutes (a double
+  submit, or Zoho Flow re-running an execution) returns the first lead.
+  Later repeats are new rows here; the CRM answers "Duplicate" and the job
+  links to the existing lead, as for any returning customer.
+- **Not sent** (`crm: "not_sent"`) while `OTP_REQUIRED` is on: these numbers
+  are never verified. With the OTP off they go unverified, like the page's
+  own leads, for Greaves' call centre to qualify.
+- During a dealer pilot (`PILOT_DEALER_CRM_IDS` set), a lead no pilot dealer
+  serves ends `outside_pilot`, like any other lead.
+
+`pnpm crm status` shows them with every other job.
+
 ## Field mapping
 
 | Greaves field | From |

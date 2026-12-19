@@ -26,6 +26,11 @@ export interface SaveLeadContext {
   existingLeadId: string | null;
   ip: string | null;
   userAgent: string | null;
+  /**
+   * The notice the person consented under. Defaults to this page's
+   * (CONSENT_NOTICE_VERSION); popup leads carry the popup's own.
+   */
+  noticeVersion?: string;
 }
 
 export interface SaveLeadResult {
@@ -177,7 +182,7 @@ async function recordConsent(
       leadId,
       purpose,
       granted,
-      noticeVersion: env.consentNoticeVersion,
+      noticeVersion: context.noticeVersion ?? env.consentNoticeVersion,
       ip: context.ip,
       userAgent: context.userAgent,
     });
