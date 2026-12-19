@@ -279,12 +279,17 @@ const RTO_RATE = 0.1;
 const SEED_PARTIAL_MODE = 'fixed';
 const SEED_PARTIAL_VALUE = 5000;
 
-/** Stand-in for regional levies and logistics. Invented. */
+/**
+ * Regional difference on ex-showroom. Zero everywhere: Ampere's published
+ * prices are the same in every state (confirmed 19 December 2026). The
+ * invented +1,500 to +2,500 that stood here reached the live price_book and
+ * showed customers outside the north more than the published price.
+ */
 const REGION_DELTA: Record<string, number> = {
   north: 0,
-  west: 1500,
-  south: 2000,
-  east: 2500,
+  west: 0,
+  south: 0,
+  east: 0,
 };
 
 /* ------------------------------------------------------------------ */

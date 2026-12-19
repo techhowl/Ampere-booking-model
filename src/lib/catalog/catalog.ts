@@ -181,9 +181,12 @@ const CINNAMON_COPPER: Colour = {
 };
 
 const OCEAN_BLUE: Colour = { code: 'ocean-blue', name: 'Ocean Blue', hex: '#082A5A', hex2: '#156DCF' };
+// Renamed Butter Yellow on 19 December 2026, as ampere-electric.com/magnus-neo
+// now calls it; same paint, same hex pair. The code stays turmeric-latte: it
+// names the photographs and is stored on leads and in links already sent.
 const TURMERIC_LATTE: Colour = {
   code: 'turmeric-latte',
-  name: 'Turmeric Latte',
+  name: 'Butter Yellow',
   hex: '#E7CC7C',
   hex2: '#EAE9D5',
 };
@@ -251,10 +254,10 @@ export const MODELS: readonly Model[] = [
     family: 'magnus',
     name: 'Magnus GMax',
     sort: 3,
-    colours: [MIDNIGHT_BLACK, MATCHA_GREEN, CINNAMON_COPPER],
+    colours: [MIDNIGHT_BLACK, MATCHA_GREEN, MONSOON_BLUE, CINNAMON_COPPER],
     specs: { rangeKm: 142, topSpeedKmph: 65, chargeHours: '4.25' },
     image: 'magnus-gmax',
-    angles: { 'midnight-black': 6, 'matcha-green': 4, 'cinnamon-copper': 8 },
+    angles: { 'midnight-black': 6, 'matcha-green': 4, 'monsoon-blue': 8, 'cinnamon-copper': 8 },
     variant: { group: 'magnus-gmax', groupName: 'Magnus GMax', label: 'Standard' },
     pageUrl: `${MAIN_SITE}/gmax`,
     brochureUrl: '/brochures/ampere-magnus-gmax-brochure.pdf',
