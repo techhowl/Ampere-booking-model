@@ -150,6 +150,16 @@ export const REGIONS: readonly Region[] = [
 const CARBON_KNIGHT: Colour = { code: 'carbon-knight', name: 'Carbon Knight', hex: '#767876' };
 const STEEL_GREY: Colour = { code: 'steel-grey', name: 'Steel Grey', hex: '#839FAB' };
 
+// The Magnus GMax's default since 19 December 2026, on both the 3-inch cluster
+// GMax and the 5-inch IoT cluster Intellipack. Same name and hex pair as
+// ampere-electric.com/magnus-gmax, where it is also first; the IoT page did
+// not show it yet. Photographs: Ampere's own cut-outs, 3-inch and 5-inch sets.
+const MIDNIGHT_BLACK: Colour = {
+  code: 'midnight-black',
+  name: 'Midnight Black',
+  hex: '#141416',
+  hex2: '#A6A9AE',
+};
 const MATCHA_GREEN: Colour = {
   code: 'matcha-green',
   name: 'Matcha Green',
@@ -241,10 +251,10 @@ export const MODELS: readonly Model[] = [
     family: 'magnus',
     name: 'Magnus GMax',
     sort: 3,
-    colours: [MATCHA_GREEN, CINNAMON_COPPER],
+    colours: [MIDNIGHT_BLACK, MATCHA_GREEN, CINNAMON_COPPER],
     specs: { rangeKm: 142, topSpeedKmph: 65, chargeHours: '4.25' },
     image: 'magnus-gmax',
-    angles: { 'matcha-green': 4, 'cinnamon-copper': 8 },
+    angles: { 'midnight-black': 6, 'matcha-green': 4, 'cinnamon-copper': 8 },
     variant: { group: 'magnus-gmax', groupName: 'Magnus GMax', label: 'Standard' },
     pageUrl: `${MAIN_SITE}/gmax`,
     brochureUrl: '/brochures/ampere-magnus-gmax-brochure.pdf',
@@ -257,10 +267,10 @@ export const MODELS: readonly Model[] = [
     family: 'magnus',
     name: 'Magnus GMax Intellipack',
     sort: 4,
-    colours: [MATCHA_GREEN, MONSOON_BLUE, CINNAMON_COPPER],
+    colours: [MIDNIGHT_BLACK, MATCHA_GREEN, MONSOON_BLUE, CINNAMON_COPPER],
     specs: { rangeKm: 142, topSpeedKmph: 65, chargeHours: '4.25' },
     image: 'magnus-gmax-intellipack',
-    angles: { 'matcha-green': 7, 'monsoon-blue': 7, 'cinnamon-copper': 8 },
+    angles: { 'midnight-black': 8, 'matcha-green': 7, 'monsoon-blue': 7, 'cinnamon-copper': 8 },
     variant: { group: 'magnus-gmax', groupName: 'Magnus GMax', label: 'Intellipack' },
     pageUrl: `${MAIN_SITE}/new-magnus-gmax-iot`,
     brochureUrl: '/brochures/ampere-magnus-gmax-brochure.pdf',
